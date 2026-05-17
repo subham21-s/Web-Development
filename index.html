@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Government | Greatest Inventions</title>
+  <style>
+    /* --- GENERAL RESET & BASE STYLES --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #0a0a0f, #000);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 2.5rem;
+      color: #00bfff;
+      text-shadow: 0 0 10px #00bfff, 0 0 25px #00bfff;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,255,255,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    
+    .navbar-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .navbar h2 {
+      color: #00ffff;
+      font-size: 1.5rem;
+      text-shadow: 0 0 10px cyan;
+    }
+
+    .navbar button {
+      background: #00bfff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #000;
+      transition: 0.3s;
+    }
+
+    .navbar button:hover {
+      background: #00ffff;
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    /* --- LOGIN & SIGNUP --- */
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      flex-direction: column;
+      display: none;
+    }
+
+    .auth-box {
+      background: rgba(0,0,0,0.8);
+      border: 2px solid rgba(0,255,255,0.3);
+      border-radius: 15px;
+      padding: 40px;
+      width: 320px;
+      box-shadow: 0 0 25px rgba(0,255,255,0.2);
+    }
+
+    .auth-box h2 {
+      text-align: center;
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: #111;
+      color: white;
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #00bfff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .auth-box button:hover {
+      background: #00ffff;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    .switch-link {
+      text-align: center;
+      margin-top: 10px;
+      color: #aaa;
+      cursor: pointer;
+    }
+    
+    /* --- MESSAGE BOX (Replacement for alert()) --- */
+    #messageBox {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: #00bfff;
+        color: #000;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+        z-index: 1000;
+        font-weight: 600;
+    }
+    
+    #messageBox.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* --- ABOUT PAGE (NEW) --- */
+    #aboutPage {
+        display: none;
+    }
+    .about-container {
+      padding: 40px;
+      max-width: 800px;
+      margin: 50px auto;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(0,255,255,0.3);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.1);
+      text-align: center;
+    }
+    .about-container h2 {
+      color: #00ffff;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 5px cyan;
+    }
+    .team-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+    .team-list li {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border-left: 5px solid #00bfff;
+      font-size: 1.1rem;
+      text-align: left;
+      padding-left: 20px;
+      font-weight: 500;
+    }
+
+
+    /* --- INVENTIONS GRID & CARD STYLES --- */
+    #app {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(0,255,255,0.3);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+      height: 350px; /* Fixed height for consistent flipping */
+      cursor: pointer; /* Indicate it's clickable */
+      display: flex; /* Flex to center content */
+      align-items: center;
+      justify-content: center;
+      padding: 0; /* Remove padding from outer card */
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    /* Card Content Panels */
+    .card-panel {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        border-radius: 20px;
+        transition: opacity 0.5s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 15px;
+    }
+    
+    .card-back {
+        opacity: 0;
+        pointer-events: none; /* Disable interaction when hidden */
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .card-front.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    .card-back.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    /* End Card Content Panels */
+    
+    .card-image {
+        width: 100%;
+        height: 200px; /* Set a fixed height for visual consistency */
+        object-fit: cover; /* Ensures the image covers the area without distorting */
+        border-radius: 20px 20px 0 0;
+    }
+
+    .card-front h3 {
+        color: #00ffff;
+        margin-top: 15px;
+    }
+
+    .card-back h3 {
+      color: #00ffff;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+    
+    .card-back p {
+        color: #ccc;
+        font-size: 1.1rem;
+        margin: 10px 0;
+    }
+    
+    /* --- SEARCH BAR --- */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      width: 60%;
+      font-size: 1rem;
+      background: #111;
+      color: #fff;
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border: 1px solid #00ffff;
+      box-shadow: 0 0 10px #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>World Government</h2>
+    <div class="navbar-buttons">
+        <button id="aboutBtn" onclick="showAbout()">About</button>
+        <button id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+    </div>
+  </div>
+  
+  <div id="messageBox"></div>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="auth-container">
+    <div class="auth-box">
+      <h2>Login</h2>
+      <input type="text" id="loginUser" placeholder="Username">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <div class="switch-link" onclick="showSignup()">Don't have an account? Sign Up</div>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signupPage" class="auth-container">
+    <div class="auth-box">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupUser" placeholder="Username">
+      <input type="password" id="signupPass" placeholder="Password">
+      <button onclick="signup()">Sign Up</button>
+      <div class="switch-link" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT PAGE -->
+  <div id="mainContent" style="display:none;">
+    <h1>100 Greatest Inventions That Changed the World</h1>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search inventions..." onkeyup="searchInventions()">
+    </div>
+    <div id="app"></div>
+  </div>
+  
+  <!-- ABOUT PAGE (NEW) -->
+  <div id="aboutPage">
+    <div class="about-container">
+        <h2>About the Project</h2>
+        <p style="margin-bottom: 25px; line-height: 1.6;">
+            This project is an interactive catalog dedicated to celebrating the *Greatest Inventions That Changed the World*. 
+            It highlights innovations, ranging from the Printing Press to the Internet, that have fundamentally shaped 
+            human history, communication, transport, and health. Each card offers a brief look at the invention, its inventor, 
+            and its profound societal impact, allowing users to quickly explore the foundational technologies of the modern era.
+        </p>
+        <h2>The Project Team</h2>
+        <p style="margin-bottom: 25px;">This collaborative project was built by the following team members:</p>
+        <ul class="team-list">
+            <li><strong>Subham Lenka:</strong> 2401030015</li>
+            <li><strong>Sthita Prajna Biswal:</strong> 2301020304</li>
+            <li><strong>Sourav Mahapatra:</strong> 2401030019</li>
+            <li><strong>Akash Das:</strong> 2301020310</li>
+        </ul>
+        <button onclick="showMain()" class="navbar button" style="margin-top: 30px; width: auto; background: #00ffff; color: #000;">Back to Inventions</button>
+    </div>
+  </div>
+
+  <script>
+    /* ------------------ UTILITY FUNCTIONS ------------------ */
+    let messageTimeout;
+    function showMessage(message) {
+        const box = document.getElementById("messageBox");
+        box.textContent = message;
+        box.classList.add('show');
+        
+        clearTimeout(messageTimeout);
+        messageTimeout = setTimeout(() => {
+            box.classList.remove('show');
+        }, 3000);
+    }
+    
+    /* ------------------ VIEW MANAGEMENT (UPDATED) ------------------ */
+    
+    function showView(viewId) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('signupPage').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('aboutPage').style.display = 'none';
+        
+        // Handle showing the target view
+        if (viewId === 'loginPage' || viewId === 'signupPage' || currentUser) {
+            // Display: flex for auth containers, block for main/about containers
+            document.getElementById(viewId).style.display = viewId.includes('Page') ? 
+                (viewId === 'loginPage' || viewId === 'signupPage' ? 'flex' : 'block') : 
+                'block';
+        } else {
+            // Should not happen if buttons are managed correctly, but as a fallback
+            showLogin(); 
+        }
+    }
+
+    function showMain() {
+        if (!currentUser) { showMessage("Please log in first!"); return showLogin(); }
+        document.getElementById('logoutBtn').style.display = 'block';
+        showView('mainContent');
+        displayInventions(inventions);
+    }
+
+    function showAbout() {
+        if (!currentUser) { showMessage("Please log in first!"); return showLogin(); }
+        document.getElementById('logoutBtn').style.display = 'block';
+        showView('aboutPage');
+    }
+    
+    function showLogin() {
+      document.getElementById("logoutBtn").style.display = "none";
+      showView('loginPage');
+    }
+
+    function showSignup() {
+      document.getElementById("logoutBtn").style.display = "none";
+      showView('signupPage');
+    }
+    
+    /* ------------------ DATABASE SIMULATION ------------------ */
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let currentUser = null;
+
+
+    function signup() {
+      let username = document.getElementById("signupUser").value;
+      let password = document.getElementById("signupPass").value;
+
+      if (!username || !password) return showMessage("Please fill all fields");
+
+      users.push({ username, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      showMessage("Signup successful! Please login.");
+      showLogin();
+    }
+
+    function login() {
+      let username = document.getElementById("loginUser").value;
+      let password = document.getElementById("loginPass").value;
+
+      let user = users.find(u => u.username === username && u.password === password);
+      if (user) {
+        currentUser = user;
+        showMain();
+      } else {
+        showMessage("Invalid credentials!");
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("mainContent").style.display = "none";
+      showMessage("You have been logged out.");
+      showLogin();
+    }
+    
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+
+    // Start on the login screen
+    showLogin();
+
+    /* ------------------ INVENTIONS DATA ------------------ */
+let inventions = [
+  { name: "Printing Press", inventor: "Johannes Gutenberg", country: "Germany", use: "Revolutionized mass communication.", image: "https://5.imimg.com/data5/ANDROID/Default/2022/1/OG/OQ/CO/53134651/product-jpeg-500x500.jpg" },
+  { name: "Telephone", inventor: "Alexander Graham Bell", country: "USA", use: "Enabled long-distance voice communication.", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Telefon_BW_2012-02-18_13-44-32.JPG/1200px-Telefon_BW_2012-02-18_13-44-32.JPG" },
+  { name: "Light Bulb", inventor: "Thomas Edison", country: "USA", use: "Provided electric light to replace candles.", image: "https://images.twinkl.co.uk/tr/raw/upload/u/ux/lightbulb-1875247-1920_ver_1.jpg" },
+  { name: "Airplane", inventor: "Wright Brothers", country: "USA", use: "Revolutionized travel and transport.", image: "https://www.shutterstock.com/image-photo/airplane-flying-sky-travel-background-600nw-2478264897.jpg" },
+  { name: "Steam Engine", inventor: "James Watt", country: "Scotland", use: "Powered the Industrial Revolution.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF8uUyp6gjFcKsv57eSWSDFL4pELG1WZUK_g&s" },
+  { name: "Computer", inventor: "Charles Babbage", country: "UK", use: "Foundation of computing technology.", image: "https://thumbs.dreamstime.com/b/desktop-computer-isolated-2240001.jpg" },
+  { name: "World Wide Web", inventor: "Tim Berners-Lee", country: "UK", use: "Created the modern Internet.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSUsZMQ7g40MFxWLsRpJk-uCxy-oFB-avbI7ZcbNU_5V19KSUcP07wYF4uZMgojj427mc&usqp=CAU" },
+  { name: "Radio", inventor: "Guglielmo Marconi", country: "Italy", use: "Enabled wireless communication.", image: "https://images.philips.com/is/image/philipsconsumer/d134f85f27144e8a8e0db0c600e8bf8e?wid=700&hei=700&$pnglarge$" },
+  { name: "Television", inventor: "John Logie Baird", country: "Scotland", use: "Changed entertainment forever.", image: "https://i0.wp.com/www.dombelo.com/wp-content/uploads/2022/04/Solstar-32%E2%80%B3-Smart-HD-Digital-With-Inbuilt-Decorder.png?fit=455%2C455&ssl=1" },
+  { name: "Electric Motor", inventor: "Michael Faraday", country: "UK", use: "Power source for countless devices.", image: "https://www.bevi.com/static/files/50/bevi-4a-80-100-b3-v75-elmotor-600x600px.png" },
+  { name: "Penicillin", inventor: "Alexander Fleming", country: "Scotland", use: "Saved millions from infection.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtjqndSaO5dFhR2keIzl76NAUOZJrUYtNQfw&s" },
+  { name: "Vaccination", inventor: "Edward Jenner", country: "England", use: "Prevents deadly diseases.", image: "https://chinaobservers.eu/wp-content/uploads/2022/09/covid-still-life-with-vaccine-2-e1664458442814.jpg" },
+  { name: "Automobile", inventor: "Karl Benz", country: "Germany", use: "Changed personal and commercial transport.", image: "https://miro.medium.com/1*C0UKJejIi5Iiq7sA6hB3KA.jpeg" },
+  { name: "Battery", inventor: "Alessandro Volta", country: "Italy", use: "Provided portable power.", image: "https://images.tayna.com/prod-images/1200/Powerline/065-powerline-45-435.jpg" },
+  { name: "Microscope", inventor: "Antonie van Leeuwenhoek", country: "Netherlands", use: "Revealed the microscopic world.", image: "https://www.labtron.com/assets/products/LBM-A12/17472245501.webp" },
+  { name: "Telescope", inventor: "Galileo Galilei", country: "Italy", use: "Expanded knowledge of the universe.", image: "https://img.jagranjosh.com/images/2021/September/2492021/telescope.webp" },
+  { name: "AC Current", inventor: "Nikola Tesla", country: "Serbia/USA", use: "Enabled modern electricity systems.", image: "https://i.ytimg.com/vi/eM31TC-WFfY/maxresdefault.jpg" },
+  { name: "Camera", inventor: "Joseph Niépce", country: "France", use: "Captured moments in time.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8ilQOBYVaOClnuPwyoQ13OULJrW6klMozUshXSvRd6PHIW534DW7q5ijanx3nW--xAso&usqp=CAU" },
+  { name: "Locomotive", inventor: "George Stephenson", country: "England", use: "Enabled mass transportation of goods.", image: "https://cdn.hswstatic.com/gif/diesel-locomotive-1.jpg" },
+  { name: "Pasteurization", inventor: "Louis Pasteur", country: "France", use: "Preserved food safely.", image: "https://i.ytimg.com/vi/7eFbGsZfEdU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBMK26LdEMFa1sQGX-GFlcx6ZVV_Q" },
+  { name: "Refrigerator", inventor: "Carl von Linde", country: "Germany", use: "Preserves food by cooling.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTinFulxfezWBzYJNRUxczGKKz1e0Eim4-j1A&s" },
+  { name: "Electric Generator", inventor: "Michael Faraday", country: "UK", use: "Converts mechanical energy into electricity.", image: "https://cdn1.byjus.com/wp-content/uploads/2020/09/Electric-Generator.png" },
+  { name: "Printing Telegraph", inventor: "David Hughes", country: "UK", use: "Transmitted text messages over wires.", image: "https://i8.amplience.net/i/epsonemear/20lou2_mdx_blk_05_2?$product-xlarge$&fmt=auto&img404=missing_product&v=1" },
+  { name: "Radar", inventor: "Robert Watson-Watt", country: "Scotland", use: "Detects objects using radio waves.", image: "https://electronicsdesk.com/wp-content/uploads/2019/08/radar.jpg" },
+  { name: "Jet Engine", inventor: "Frank Whittle", country: "UK", use: "Revolutionized air travel with jet propulsion.", image: "https://st3.depositphotos.com/3364427/16198/i/450/depositphotos_161987260-stock-photo-cross-section-of-turbofan-jet.jpg" },
+  { name: "Rocket", inventor: "Robert H. Goddard", country: "USA", use: "Enabled space exploration and defense systems.", image: "https://media.istockphoto.com/id/1426691380/photo/space-shuttle-in-sky-space-rocket-launch-from-earth-spaceship-take-off-elements-of-this-image.jpg?s=612x612&w=0&k=20&c=oYTNTdkmaK3nHA1oP2nNCTsrNxg_UXDYGSwFPziMGnI=" },
+  { name: "Helicopter", inventor: "Igor Sikorsky", country: "Russia/USA", use: "Vertical flight vehicle for rescue and transport.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZcIwJO3ZvGKL9FdsZXWbD8j6qvEvxrFtXJXuyfL8sBt25zJzzKrY3xmwr4vud-PvgioY&usqp=CAU" },
+  { name: "Nuclear Reactor", inventor: "Enrico Fermi", country: "Italy/USA", use: "Generated controlled nuclear power.", image: "https://images.moneycontrol.com/static-mcnews/2022/10/nuclear-plant-rep-MC.jpg?impolicy=website&width=770&height=431" },
+  { name: "Printing Ink", inventor: "Johannes Gutenberg", country: "Germany", use: "Essential for printing books and documents.", image: "https://5.imimg.com/data5/EI/DT/MY-9511161/flex-solvent-ink.jpg" },
+  { name: "Mechanical Clock", inventor: "Yi Xing", country: "China", use: "Accurately measured time mechanically.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS20ncwOAvN7hXawDa6jUA1CadIc4VdEYs_pirQM0KKYAOJLhJzwd-KEh41AdFlWlyjAic&usqp=CAU" },
+  { name: "Gunpowder", inventor: "Chinese Alchemists", country: "China", use: "Led to firearms and fireworks.", image: "https://images.ctfassets.net/fbkgl98xrr9f/7DefmelXRCvhNS6SCMbNYS/3211cd31d242ea070d5ae57ef3bc50d1/G-1.jpg?fm=webp&q=75&w=1320&h=580" },
+  { name: "Compass", inventor: "Chinese Inventors", country: "China", use: "Helped sailors navigate the oceans.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAso7aIK5tGr21KTuXzhEihpEfZQ7iYSwVTgu_5pQxKyrMt7Woll9ZbfjJtkLH9gHqrJ8&usqp=CAU" },
+  { name: "Paper", inventor: "Cai Lun", country: "China", use: "Transformed communication and record-keeping.", image: "https://aiha-assets.sfo2.digitaloceanspaces.com/AIHA/uploads/TI-Documents-cover/_1600x1600_fit_center-center_75_none/3173337/white-papers.jpg" },
+  { name: "Typewriter", inventor: "Christopher Sholes", country: "USA", use: "Improved written communication speed.", image: "https://m.media-amazon.com/images/I/51MezJRcW0L.AC_UF894,1000_QL80.jpg" },
+  { name: "Air Conditioning", inventor: "Willis Carrier", country: "USA", use: "Cooled and dehumidified indoor air.", image: "https://web-res.midea.com/content/dam/comfee-aem/global/products/heating-cooling/split-air-conditioner/kv4.jpg/jcr:content/renditions/cq5dam.web.5000.5000.jpeg" },
+  { name: "Laser", inventor: "Theodore Maiman", country: "USA", use: "Used in medicine, communication, and industry.", image: "https://cdn.mos.cms.futurecdn.net/6Kj787myigx7CRGnq8wSBU-1200-80.jpg" },
+  { name: "Microwave Oven", inventor: "Percy Spencer", country: "USA", use: "Cooked food using microwaves.", image: "https://m.media-amazon.com/images/S/aplus-media-library-service-media/5a565b42-f978-470f-b30e-c162f04e40e5._CR0,0,600,450_PT0_SX600_V1.png" },
+  { name: "Transistor", inventor: "John Bardeen, William Shockley, Walter Brattain", country: "USA", use: "Revolutionized electronics and computers.", image: "https://www.build-electronic-circuits.com/wp-content/uploads/2018/02/transistor-1024x683.jpg" },
+  { name: "Integrated Circuit", inventor: "Jack Kilby", country: "USA", use: "Miniaturized electronic components.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_EY3CjLFlj0bjp1hpwDK3kHI3t_Bj55Yobw&s" },
+  { name: "Microprocessor", inventor: "Ted Hoff", country: "USA", use: "Brains of computers and modern devices.", image: "https://www.jotrin.com/Userfiles/image/20190801/20190801164229_1304.jpg" },
+  { name: "Internet Protocol (TCP/IP)", inventor: "Vint Cerf & Bob Kahn", country: "USA", use: "Enabled communication between networks.", image: "https://www.engineersgarage.com/wp-content/uploads/2019/07/Representational-Image-TCP-IP-Protocol.jpg" },
+  { name: "Mobile Phone", inventor: "Martin Cooper", country: "USA", use: "Enabled portable communication.", image: "https://www.hindustantimes.com/ht-img/img/2024/11/19/550x309/Samsung-Galaxy-S24-Ultra---Vishal-Mathur--HT-Photo_1707106870108_1732003769824.jpg" },
+  { name: "GPS", inventor: "Roger L. Easton", country: "USA", use: "Global positioning and navigation system.", image: "https://4.imimg.com/data4/VS/PL/MY-18338802/global-positioning-system-gps-device-250x250.jpeg" },
+  { name: "3D Printing", inventor: "Chuck Hull", country: "USA", use: "Creates 3D objects layer by layer.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBpQU3M6414dlFP-5XJhbHD1b3mWNreIvibQ&s" },
+  { name: "Electric Guitar", inventor: "Les Paul", country: "USA", use: "Changed music and performance forever.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIJGBqlIjlVdqOyjoES0bi29p-mQB5JSSFg&s" },
+  { name: "Digital Camera", inventor: "Steven Sasson", country: "USA", use: "Captured and stored photos electronically.", image: "https://www.nikon.co.in/media/wysiwyg/products/cameras/zr/v6-hp-feat-nikon-zr-nikon-cameras-lenses-accessories.jpg" },
+  { name: "Email", inventor: "Ray Tomlinson", country: "USA", use: "Transformed communication globally.", image: "https://cdn.prod.website-files.com/62e401386700c9f16d3e95cb/63450c8d8dd15170485bbf2b_gmail.jpg" },
+  { name: "Social Media", inventor: "Mark Zuckerberg", country: "USA", use: "Connected billions online.", image: "https://d2xqcz296oofyv.cloudfront.net/wp-content/uploads/social-media-statistics.webp" },
+  { name: "Search Engine", inventor: "Larry Page & Sergey Brin", country: "USA", use: "Helped find information instantly.", image: "https://media.licdn.com/dms/image/v2/D4E12AQHWIbt3v3flAg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1674228639744?e=2147483647&v=beta&t=hxzqz31mM4-10RwYZC3WJgSo9bxQuVQzJW3qIbskdS0" },
+  { name: "Smartphone", inventor: "Apple Inc.", country: "USA", use: "Combined communication and computing.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuf1sAJdMvcIPl634d2tKIejoQaROkEctZ039vKphFZUeaY21qhZ5pPLo0L_1WiorVxNI&usqp=CAU" },
+  { name: "Satellite", inventor: "Arthur C. Clarke (concept)", country: "UK", use: "Enabled communication and navigation globally.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcYHyoFIKPCC9J4VuIZgzSl30IGYtWtbgUWg&s" },
+  { name: "ATM", inventor: "John Shepherd-Barron", country: "UK", use: "Allowed automated cash withdrawal.", image: "https://5.imimg.com/data5/SELLER/Default/2023/11/361808231/HA/SJ/IG/1835021/ecoteller-front-load-lobby-atm.png" },
+  { name: "Credit Card", inventor: "Frank McNamara", country: "USA", use: "Enabled cashless payments.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMcN0toALHYua_i-PILvB-xkDMfgwRp5_FNA&s" },
+  { name: "Drone", inventor: "Abraham Karem", country: "USA", use: "Enabled aerial photography and delivery.", image: "https://assets.skyfilabs.com/images/blog/smart-photographer-drone.jpg" },
+  { name: "Electric Car", inventor: "Elon Musk (modernized)", country: "USA", use: "Promoted clean energy transportation.", image: "https://stimg.cardekho.com/images/car-images/large/Mahindra/BE-6/9263/1739254827715/226_Mahindra-BE-6e_Napoli-Black_000000.jpg" },
+  { name: "Robot", inventor: "George Devol", country: "USA", use: "Automated repetitive industrial tasks.", image: "https://thumbs.dreamstime.com/b/full-body-robot-earth-full-bodied-sleek-white-humanoid-robot-exposed-internal-mechanics-blue-accents-stands-386349186.jpg" },
+  { name: "Artificial Intelligence", inventor: "John McCarthy", country: "USA", use: "Enabled machines to think and learn.", image: "https://urbeuniversity.edu/post_assets/Le9zsr8bQmv7gmZW40UXiVaPsGcpVwaY65mw28tU.webp" },
+  { name: "Bluetooth", inventor: "Jaap Haartsen", country: "Netherlands", use: "Wireless device communication.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNPZGbC-NkFc2AhdsPSqaI25jI7_WsKgOUDNJsOyJEdq2pfsDeoXUHBdutt1FSl5G6GJQ&usqp=CAU" },
+  { name: "Wi-Fi", inventor: "Hedy Lamarr & George Antheil", country: "Austria/USA", use: "Enabled wireless internet connectivity.", image: "https://www.the-sun.com/wp-content/uploads/sites/6/2023/11/ch-wifi-faster-speed-comp.jpg?quality=80&strip=all" },
+  { name: "Electric Lamp", inventor: "Humphry Davy", country: "UK", use: "Produced light from electricity.", image: "https://cdn.britannica.com/88/212888-050-6795342C/study-lamp-electrical-cord.jpg" },
+  { name: "Submarine", inventor: "Cornelis Drebbel", country: "Netherlands", use: "Enabled underwater navigation.", image: "https://cdn.defence24.pl/2024/12/02/640x360px/Vri7qqYaBeGLVlkk6HNf0LBsZiwHy6L0wOwpyZ25.8yme.jpg" },
+  { name: "Printing Calculator", inventor: "Blaise Pascal", country: "France", use: "Performed arithmetic operations automatically.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa4Mcd7UHNgMbu3Ez-6nlu1ukR-uPORQPWjcmmGw_MmuWeGDXObgl_ea91MkiJC9XHSTg&usqp=CAU" },
+  { name: "MRI Scanner", inventor: "Raymond Damadian", country: "USA", use: "Revolutionized medical imaging.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1TP4WcLcYWMtDK94GDPvk_F26Zd9lem0Gx3R2zRlbwKdVuT8aOzP1TmsfiRMe6DPZSPc&usqp=CAU" },
+  { name: "X-Ray Machine", inventor: "Wilhelm Röntgen", country: "Germany", use: "Allowed doctors to see inside the body.", image: "https://health.ucdavis.edu/media-resources/contenthub/health-library/diagnosis/x-ray-hero.jpg" },
+  { name: "Electric Fan", inventor: "Philip Diehl", country: "USA", use: "Circulated air for cooling.", image: "https://mahinelectricals.com/wp-content/uploads/2024/12/standard-havells-ceiling-fan-1200mm-frorer-es-decor-mist-dust-4.png" },
+  { name: "Elevator", inventor: "Elisha Otis", country: "USA", use: "Made tall buildings practical.", image: "https://www.miltonelevator.com/images/product/passenger-elevator.webp" },
+  { name: "Sewing Machine", inventor: "Elias Howe", country: "USA", use: "Simplified clothing production.", image: "https://www.thesewingstudio.co.uk/cdn/shop/files/janome-sewing-machines-janome-atelier-3-ae-sewing-machine-10-year-anniversary-edition-72522951295361.jpg?v=1733996413&width=1946" },
+  { name: "Washing Machine", inventor: "Alva J. Fisher", country: "USA", use: "Automated laundry cleaning.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVtQ1MMDBb7z0hnXNHSOLKoFoJ6QowffIIncyo-sWXwCyUZQC0BjzXUgwHGFBlFrCbyV8&usqp=CAU" },
+  { name: "Plastic", inventor: "Leo Baekeland", country: "Belgium/USA", use: "Changed manufacturing and packaging.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqScraHdFZmy2CWN8VRThG5j4qq0EArefqZA&s" },
+  { name: "Airbag", inventor: "John Hetrick", country: "USA", use: "Increased automobile safety.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZEZgTGwHee3_izitZvqvR-YCHrqzvL8iwog&s" },
+  { name: "Internet", inventor: "Robert Kahn & Vint Cerf", country: "USA", use: "Connected the world through data.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDnAGhRYeUENQRJdkMo-kkb7shU0CgSD55Mc3FTu0MwgACYsWGy8Fd87jcF-VvYXxIL2I&usqp=CAU" }
+];
+
+    /* ------------------ INVENTIONS DISPLAY LOGIC ------------------ */
+
+    /**
+     * Toggles the display between the invention image/title and the inventor's details.
+     * @param {HTMLElement} cardElement - The main card div that was clicked.
+     */
+    function toggleDetails(cardElement) {
+        const front = cardElement.querySelector('.card-front');
+        const back = cardElement.querySelector('.card-back');
+
+        // Toggle the classes to switch visibility
+        if (front.classList.contains('hidden')) {
+            // Currently showing back, switch to front
+            front.classList.remove('hidden');
+            back.classList.remove('visible');
+        } else {
+            // Currently showing front, switch to back
+            front.classList.add('hidden');
+            back.classList.add('visible');
+        }
+    }
+
+
+    function displayInventions(list) {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      list.forEach(inv => {
+        // Prepare data for placeholder text
+        const placeholderText = inv.name.replace(/ /g, '+'); 
+        const imageUrl = inv.image || `https://placehold.co/600x400/00bfff/000000?text=${placeholderText}`;
+
+      app.innerHTML += `
+        <div class="card" onclick="toggleDetails(this)">
+          <!-- FRONT PANEL: IMAGE AND NAME -->
+          <div class="card-panel card-front">
+            <img
+              src="${imageUrl}"
+              alt="${inv.name || ''}"
+              class="card-image"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/FF0000/FFFFFF?text=Image+Failed';"
+            />
+            <h3>${inv.name || ''}</h3>
+          </div>
+            
+            <!-- BACK PANEL: INVENTOR DETAILS -->
+            <div class="card-panel card-back">
+                <h3>${inv.name}</h3>
+                <p><strong>Inventor:</strong> ${inv.inventor}</p>
+                <p><strong>Country:</strong> ${inv.country}</p>
+                <p><strong>Impact:</strong> ${inv.use}</p>
+                <p style="margin-top: 20px; font-size: 0.8rem; color: #00ffff;">Click to return to image</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function searchInventions() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = inventions.filter(i =>
+        i.name.toLowerCase().includes(query) ||
+        i.inventor.toLowerCase().includes(query) ||
+        i.country.toLowerCase().includes(query)
+      );
+      displayInventions(filtered);
+    }
+  </script>
+</body>
+</html>
